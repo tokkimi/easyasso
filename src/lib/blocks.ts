@@ -266,7 +266,13 @@ export interface HeaderConfig {
   menuBlur?: number;
   menuBackground?: string;
   vielusosHero?: {
+    // "video" when absent, so sites saved before the photo option keep working.
+    mediaType?: "video" | "image" | "none";
     videoUrl?: string;
+    imageUrl?: string;
+    posterUrl?: string;
+    // cover = fills the banner (cropped, never stretched); contain = shown whole.
+    fit?: "cover" | "contain";
     showLogo?: boolean;
     showName?: boolean;
     showTagline?: boolean;

@@ -1,12 +1,26 @@
 import type { HeaderConfig } from '@/lib/blocks';
 import { VIELUSOS_BRAND } from '@/lib/vielusos';
 
+export const VIELUSOS_DEFAULT_HERO_VIDEO = '/vielusos/banner.mp4';
+
 export function VielusosHero({ title, logoUrl, config }: { title: string; logoUrl: string; config?: HeaderConfig['vielusosHero'] }) {
+  const mediaType = config?.mediaType || 'video';
+  const videoUrl = config?.videoUrl || VIELUSOS_DEFAULT_HERO_VIDEO;
+  const imageUrl = config?.imageUrl || '';
+  // The original banner is shown whole; uploaded media fills the banner unless
+  // the admin asks otherwise. Either way the media keeps its proportions.
+  const fit = config?.fit || (mediaType === 'video' && !config?.videoUrl ? 'contain' : 'cover');
+  const fitClass = fit === 'contain' ? 'object-contain' : 'object-cover';
+  const poster = config?.posterUrl || (config?.videoUrl ? undefined : VIELUSOS_BRAND.backgroundUrl);
   return (
     <section className="vielusos-hero relative isolate aspect-video w-full overflow-hidden bg-[#08080c]" aria-label={title}>
-      <video className="absolute inset-0 h-full w-full object-contain" autoPlay muted loop playsInline preload="metadata" poster={VIELUSOS_BRAND.backgroundUrl} aria-hidden="true">
-        <source src={config?.videoUrl || '/vielusos/banner.mp4'} type="video/mp4" />
-      </video>
+      {mediaType === 'video' && (
+        <video key={videoUrl} src={videoUrl} className={`absolute inset-0 h-full w-full ${fitClass}`} autoPlay muted loop playsInline preload="metadata" poster={poster} aria-hidden="true" />
+      )}
+      {mediaType === 'image' && imageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={imageUrl} src={imageUrl} alt="" className={`absolute inset-0 h-full w-full ${fitClass}`} decoding="async" fetchPriority="high" aria-hidden="true" />
+      )}
       <div className="relative flex h-full items-center justify-center px-6 text-center">
         <div className="flex max-w-xl flex-col items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}

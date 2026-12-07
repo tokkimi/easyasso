@@ -104,6 +104,7 @@ model Organization {
   orders           Order[]
   customerProfiles CustomerProfile[]
   integrations     ExternalIntegration[]
+  mediaAssets      MediaAsset[]
 }
 
 enum SystemRole {
@@ -464,4 +465,34 @@ model ContactMessage {
 
   @@index([organizationId, createdAt])
   @@index([organizationId, readAt])
+}
+
+// ---------------------------------------------------------------------------
+// Uploaded media (hero video / photo). Stored untouched, in small chunks, so
+// the original quality is preserved and no external storage is required.
+// ---------------------------------------------------------------------------
+model MediaAsset {
+  id             String   @id @default(cuid())
+  organizationId String
+  purpose        String
+  mimeType       String
+  size           Int
+  chunkSize      Int
+  complete       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  organization Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  chunks       MediaAssetChunk[]
+
+  @@index([organizationId, purpose])
+}
+
+model MediaAssetChunk {
+  assetId String
+  index   Int
+  data    Bytes
+
+  asset MediaAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@id([assetId, index])
 }

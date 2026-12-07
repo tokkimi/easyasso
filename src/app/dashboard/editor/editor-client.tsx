@@ -52,6 +52,7 @@ import { PublicBlock } from "@/components/site/PublicBlock";
 import { PublicHeader, PublicFooter } from "@/components/site/PublicChrome";
 import { VielusosHero } from "@/components/site/VielusosHero";
 import { VielusosBio } from "@/components/site/VielusosBio";
+import { VielusosHeroMediaField } from "./vielusos-hero-media";
 import { themeStyle, brandCss } from "@/lib/render";
 import {
   VIELUSOS_BRAND,
@@ -2980,23 +2981,12 @@ function HeaderEditor({
         <>
           <div className="space-y-3 border-t border-gray-100 pt-3">
             <p className="text-sm font-semibold text-gray-700">
-              Bannière vidéo VIELUSOS
+              Bannière d’accueil VIELUSOS
             </p>
-            <Field label="URL de la vidéo">
-              <input
-                className="input"
-                value={h.vielusosHero?.videoUrl || ""}
-                onChange={(e) =>
-                  set({
-                    vielusosHero: {
-                      ...(h.vielusosHero || {}),
-                      videoUrl: e.target.value,
-                    },
-                  })
-                }
-                placeholder="/vielusos/banner.mp4"
-              />
-            </Field>
+            <VielusosHeroMediaField
+              value={h.vielusosHero}
+              onChange={(vielusosHero) => set({ vielusosHero })}
+            />
             <Toggle
               checked={h.vielusosHero?.showLogo ?? true}
               onChange={(v) =>
